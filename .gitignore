@@ -8,7 +8,6 @@ cat << 'EOF' > .gitignore
 
 # Carpetas de compilación (incluye las clases generadas por View Binding y R)
 build/
-app/build/
 captures/
 .cxx/
 .externalNativeBuild/
@@ -19,20 +18,7 @@ local.properties
 
 # Archivos específicos de Android Studio / IntelliJ IDEA
 *.iml
-.idea/workspace.xml
-.idea/tasks.xml
-.idea/gradle.xml
-.idea/assetWizardSettings.xml
-.idea/dictionaries
-.idea/libraries
-.idea/caches
-.idea/modules.xml
-.idea/navEditor.xml
-.idea/deploymentTargetSelector.xml
-.idea/deploymentTargetDropDown.xml
-.idea/render.experimental.xml
-.idea/misc.xml
-.idea/compiler.xml
+.idea/
 
 # Registros, volcados y archivos temporales
 *.log
