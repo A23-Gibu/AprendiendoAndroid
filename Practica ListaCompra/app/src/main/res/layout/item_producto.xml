@@ -15,12 +15,15 @@
         android:padding="16dp">
 
         <!-- No ponemos nada en el android:text para que en la app arranque vacío hasta que el adaptador le ponga el dato real) y se usa únicamente tools:text para que tú puedas verlo mientras diseñas en Android Studio-->
+        <!-- 0dp aqui significa que se estire hasta al final de los constraints que tiene -->
         <TextView
             android:id="@+id/tvNombre"
-            android:layout_width="wrap_content"
+            android:layout_width="0dp"
             android:layout_height="wrap_content"
+            android:layout_marginEnd="8dp"
             app:layout_constraintTop_toTopOf="parent"
             app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toStartOf="@id/cbComprado"
             tools:text="Leche entera"/>
 
         <TextView
@@ -32,12 +35,14 @@
             tools:text="2 litros"/>
 
         <CheckBox
-            android:id="@+id/checkBox"
+            android:id="@+id/cbComprado"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
-            tools:text="Añadir"/>
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintVertical_bias="0.0"
+            tools:text="Añadir" />
 
 
     </androidx.constraintlayout.widget.ConstraintLayout>
