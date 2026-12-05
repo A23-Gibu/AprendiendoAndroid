@@ -1,0 +1,81 @@
+<mxfile host="app.diagrams.net">
+  <diagram name="Arquitectura RecyclerView" id="I1zsWgQhCk6N2e5bcrn9">
+    <mxGraphModel dx="1172" dy="650" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title-box" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=14;" value="&lt;b&gt;Mapa de Arquitectura: Lista de la Compra (RecyclerView)&lt;/b&gt;&lt;br&gt;Azul = Código Kotlin (.kt) | Verde = Vistas XML (.xml)" vertex="1">
+          <mxGeometry height="40" width="460" x="40" y="30" as="geometry" />
+        </mxCell>
+        <mxCell id="jsF3yACR-a4Fqg-E9VY5-1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;padding=8;" value="&lt;b style=&quot;font-size: 18px;&quot;&gt;MainActivity.kt&lt;/b&gt;&lt;br&gt;Coordina la pantalla: crea la lista inicial, configura el LayoutManager y decide qué pasa al hacer clic (borrar, marcar...)" vertex="1">
+          <mxGeometry height="90" width="270" x="40" y="110" as="geometry" />
+        </mxCell>
+        <mxCell id="layout-main" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;padding=8;" value="&lt;b style=&quot;font-size: 18px;&quot;&gt;activity_main.xml&lt;/b&gt;&lt;br&gt;Layout de la pantalla principal: contiene el &lt;b&gt;RecyclerView&lt;/b&gt; (rvProductos) y el botón flotante (+)" vertex="1">
+          <mxGeometry height="90" width="270" x="480" y="110" as="geometry" />
+        </mxCell>
+        <mxCell id="jsF3yACR-a4Fqg-E9VY5-2" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;padding=8;" value="&lt;b style=&quot;font-size: 18px;&quot;&gt;Producto.kt (data class)&lt;/b&gt;&lt;br&gt;Molde de datos puros: guarda nombre, cantidad y si está comprado (Boolean)" vertex="1">
+          <mxGeometry height="85" width="270" x="40" y="290" as="geometry" />
+        </mxCell>
+        <mxCell id="jsF3yACR-a4Fqg-E9VY5-3" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;padding=8;" value="&lt;b style=&quot;font-size: 18px;&quot;&gt;ProductoAdapter.kt&lt;/b&gt;&lt;br&gt;Puente entre datos y lista: responde cuántos hay (getItemCount), crea filas vacías (onCreate) y ordena rellenarlas (onBind)" vertex="1">
+          <mxGeometry height="100" width="290" x="260" y="450" as="geometry" />
+        </mxCell>
+        <mxCell id="jsF3yACR-a4Fqg-E9VY5-4" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;padding=8;" value="&lt;b style=&quot;font-size: 18px;&quot;&gt;ProductoViewHolder.kt&lt;/b&gt;&lt;br&gt;La &quot;caja&quot; en RAM de UNA fila: guarda las vistas, detecta los toques (init) y vuelca los datos de un producto (bind)" vertex="1">
+          <mxGeometry height="100" width="290" x="40" y="640" as="geometry" />
+        </mxCell>
+        <mxCell id="layout-item" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;padding=8;" value="&lt;b style=&quot;font-size: 18px;&quot;&gt;item_producto.xml&lt;/b&gt;&lt;br&gt;Molde visual de UNA sola fila (MaterialCardView con tvNombre, tvCantidad y cbComprado)" vertex="1">
+          <mxGeometry height="100" width="270" x="480" y="640" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-1" edge="1" parent="1" source="jsF3yACR-a4Fqg-E9VY5-1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;" target="layout-main" value="Infla con ViewBinding&#xa;y conecta rvProductos">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-2" edge="1" parent="1" source="jsF3yACR-a4Fqg-E9VY5-1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;" target="jsF3yACR-a4Fqg-E9VY5-2" value="Crea MutableList&lt;Producto&gt;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-3" edge="1" parent="1" source="jsF3yACR-a4Fqg-E9VY5-1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;startArrow=classic;startFill=1;" target="jsF3yACR-a4Fqg-E9VY5-3" value="1. Pasa lista + lambdas de clic&#xa;2. Recibe avisos de clic (posición)">
+          <mxGeometry relative="1" x="-0.1" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="405" y="180" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-4" edge="1" parent="1" source="layout-main" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;startArrow=classic;startFill=1;" target="jsF3yACR-a4Fqg-E9VY5-3" value="rvProductos pide filas&#xa;y avisa al hacer scroll">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="615" y="330" />
+              <mxPoint x="480" y="330" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-5" edge="1" parent="1" source="jsF3yACR-a4Fqg-E9VY5-2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;" target="jsF3yACR-a4Fqg-E9VY5-3" value="Almacena la lista&#xa;de productos">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="175" y="490" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-6" edge="1" parent="1" source="jsF3yACR-a4Fqg-E9VY5-3" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;startArrow=classic;startFill=1;" target="jsF3yACR-a4Fqg-E9VY5-4" value="1. Crea y llama a bind(producto)&#xa;2. Recibe toques (bindingAdapterPosition)">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="320" y="595" />
+              <mxPoint x="185" y="595" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-7" edge="1" parent="1" source="layout-item" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;dashed=1;" target="jsF3yACR-a4Fqg-E9VY5-3" value="El Adapter lo infla en&#xa;onCreateViewHolder">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="615" y="500" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-8" edge="1" parent="1" source="jsF3yACR-a4Fqg-E9VY5-4" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;" target="layout-item" value="Guarda sus vistas en RAM&#xa;(ItemProductoBinding)">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="jsF3yACR-a4Fqg-E9VY5-5" parent="1" style="text;whiteSpace=wrap;html=1;" value="&#xa;  &#xa;    &#xa;      &#xa;        &#xa;        &#xa;&#xa;        &#xa;        &#xa;          &#xa;        &#xa;&#xa;        &#xa;        &#xa;          &#xa;        &#xa;&#xa;        &#xa;        &#xa;          &#xa;        &#xa;&#xa;        &#xa;        &#xa;          &#xa;        &#xa;&#xa;        &#xa;        &#xa;          &#xa;        &#xa;&#xa;        &#xa;        &#xa;          &#xa;        &#xa;&#xa;        &#xa;        &#xa;          &#xa;        &#xa;&#xa;        &#xa;&#xa;        &#xa;        &#xa;          &#xa;        &#xa;&#xa;        &#xa;        &#xa;          &#xa;        &#xa;&#xa;        &#xa;        &#xa;          &#xa;            &#xa;              &#xa;            &#xa;            &#xa;          &#xa;        &#xa;&#xa;        &#xa;        &#xa;          &#xa;            &#xa;              &#xa;              &#xa;            &#xa;          &#xa;        &#xa;&#xa;        &#xa;        &#xa;          &#xa;            &#xa;              &#xa;            &#xa;          &#xa;        &#xa;&#xa;        &#xa;        &#xa;          &#xa;            &#xa;              &#xa;              &#xa;            &#xa;          &#xa;        &#xa;&#xa;        &#xa;        &#xa;          &#xa;            &#xa;              &#xa;            &#xa;          &#xa;        &#xa;&#xa;        &#xa;        &#xa;          &#xa;        &#xa;&#xa;      &#xa;    &#xa;  " vertex="1">
+          <mxGeometry height="1590" width="30" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

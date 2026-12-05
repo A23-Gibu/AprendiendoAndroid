@@ -1,0 +1,5 @@
+<resources>
+    <string name="app_name">EjemplosUI</string>
+    <string name="saludo">¡Hola DAM!</string>
+    <string name="button">Button</string>
+</resources>
